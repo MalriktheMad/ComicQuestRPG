@@ -601,11 +601,11 @@
         tag: "Wing Master Cricket",
         art: "duoPerch",
         speaker: { name: "Cricket", portrait: "cricket" },
-        text: "Wing Master Cricket gives the actual briefing. Lab Zero is waking the Balance Engine early. The birds can reach the lab, but only your Panel Key can open the codex vault without triggering the Ark Zero launch sequence.",
+        text: "Wing Master Cricket gives the actual briefing. Lab Zero is waking the Balance Engine early. The birds can reach the lab, but only your Panel Key can open the codex vault without triggering The Echo's launch sequence.",
         frame: { note: "Cricket has the calm authority of someone who has already survived the first three drafts." },
         choices: [
           { label: "Take the Mission", next: "mapRoom", className: "primary", effect: { item: "Mission Brief", log: "Cricket assigns you one impossible errand and zero emotional support." } },
-          { label: "Ask About Ark Zero", next: "console", className: "secondary", effect: { grit: 1, log: "The name Ark Zero makes the Panel Key hum like it heard its own gossip." } }
+          { label: "Ask About The Echo", next: "console", className: "secondary", effect: { grit: 1, log: "The name The Echo makes the Panel Key hum like it heard its own gossip." } }
         ]
       },
       mapRoom: {
@@ -689,7 +689,7 @@
         tag: "Balance Engine",
         art: "console",
         speaker: { name: "Lab Zero", portrait: "lab" },
-        text: "The Balance Engine is already counting down. If it finishes, Lab Zero will open a path to Ark Zero before the ship is ready, which sounds dramatic until you remember unready ships contain rooms, people, and consequences.",
+        text: "The Balance Engine is already counting down. If it finishes, Lab Zero will open a path to The Echo before the ship is ready, which sounds dramatic until you remember unready ships contain rooms, people, and consequences.",
         frame: { note: "Current build status: haunted, cooperative, and increasingly aware of launch windows." },
         choices: [
           { label: "Use the Panel Key", next: "winProtocol", className: "primary", effect: { level: 1, log: "You slot the Panel Key into a machine that clearly expected someone taller." } },
@@ -744,8 +744,8 @@
         tag: "Balance Held",
         art: "codex",
         speaker: { name: "Lab Zero", portrait: "lab" },
-        text: "The Panel Key seals the Balance Engine one second before Ark Zero launches early. Lab Zero opens a new menu anyway, because apparently stopping a disaster still counts as progress.",
-        frame: { note: "Issue #0 closes the loop: the birds protected the balance, and Ark Zero is now awake on purpose." },
+        text: "The Panel Key seals the Balance Engine one second before The Echo launches early. Lab Zero opens a new menu anyway, because apparently stopping a disaster still counts as progress.",
+        frame: { note: "Issue #0 closes the loop: the birds protected the balance, and The Echo is now awake on purpose." },
         choices: [
           { label: "Open Lab Zero Menu", href: "lab-zero.html", className: "primary", effect: { log: "A new Lab Zero link appears in the smoke." } },
           { label: "Stay in Comic Quest", next: "finale", className: "secondary", effect: { log: "You decide not to trust a door that celebrates." } }
@@ -755,7 +755,7 @@
         tag: "End of Issue #0",
         art: "moon",
         speaker: { name: "Narrator", portrait: "narrator" },
-        text: "The page ends with two silhouettes crossing the purple moon. Below them, Lab Zero locks the codex vault. Above them, Ark Zero receives a clean launch signal. Your Panel Key goes quiet, which is never the same as harmless.",
+        text: "The page ends with two silhouettes crossing the purple moon. Below them, Lab Zero locks the codex vault. Above them, The Echo receives a clean launch signal. Your Panel Key goes quiet, which is never the same as harmless.",
         frame: { note: "End card: the story now knows where it is going." },
         choices: [
           { label: "Restart Demo", next: "intro", className: "primary", effect: { reset: true } },

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Issue #1 - Ark Zero</title>
+  <title>Issue #1 - The Echo</title>
   <style>
     :root {
       --void: #050508;
@@ -349,7 +349,7 @@
     <header>
       <div>
         <div class="tag">Issue #1 Concept</div>
-        <h1>Ark Zero</h1>
+        <h1>The Echo</h1>
         <p class="intro">The lab door did not open into a hallway. It opened into orbit.</p>
       </div>
       <a class="menu-link" href="index.html">Comic Menu</a>
@@ -359,8 +359,8 @@
       <div class="comic-panel">
         <div id="scene-tag" class="scene-tag">Issue #1</div>
         <div class="art-frame">
-          <img id="scene-art" src="assets/Issue%20%231/panels/ark-zero-exterior.png" alt="Ark Zero travels through deep space.">
-          <span id="art-caption" class="art-caption">Ark Zero, exterior pass</span>
+          <img id="scene-art" src="assets/Issue%20%231/panels/ark-zero-exterior.png" alt="The Echo travels through deep space.">
+          <span id="art-caption" class="art-caption">The Echo, exterior pass</span>
         </div>
         <div class="story-frame">
           <p id="story-text"></p>
@@ -396,12 +396,12 @@
     const assets = {
       exterior: {
         src: "assets/Issue%20%231/panels/ark-zero-exterior.png",
-        alt: "Ark Zero travels through deep space.",
-        caption: "Ark Zero, exterior pass"
+        alt: "The Echo travels through deep space.",
+        caption: "The Echo, exterior pass"
       },
       bridge: {
         src: "assets/Issue%20%231/panels/ark-bridge.png",
-        alt: "The bridge of Ark Zero with empty chairs, control panels, and stars beyond the windows.",
+        alt: "The bridge of The Echo with empty chairs, control panels, and stars beyond the windows.",
         caption: "Bridge, forward deck"
       },
       aviary: {
@@ -411,22 +411,22 @@
       },
       garden: {
         src: "assets/Issue%20%231/panels/ark-garden.png",
-        alt: "The garden core of Ark Zero with a large tree and bright plant beds.",
+        alt: "The garden core of The Echo with a large tree and bright plant beds.",
         caption: "Garden core"
       },
       cargo: {
         src: "assets/Issue%20%231/panels/ark-cargo.png",
-        alt: "Cargo bay crates and equipment inside Ark Zero.",
+        alt: "Cargo bay crates and equipment inside The Echo.",
         caption: "Cargo bay"
       },
       reactor: {
         src: "assets/Issue%20%231/panels/ark-reactor.png",
-        alt: "The reactor chamber of Ark Zero glowing orange in the lower deck.",
+        alt: "The reactor chamber of The Echo glowing orange in the lower deck.",
         caption: "Reactor access"
       },
       storage: {
         src: "assets/Issue%20%231/panels/ark-storage.png",
-        alt: "Storage room and life support equipment inside Ark Zero.",
+        alt: "Storage room and life support equipment inside The Echo.",
         caption: "Storage and life support"
       }
     };
@@ -437,7 +437,7 @@
       repair: 2,
       luck: 1,
       inventory: ["Borrowed Helmet"],
-      log: ["Ark Zero accepts one new problem."],
+      log: ["The Echo accepts one new problem."],
       scene: "wake"
     };
 
@@ -447,7 +447,7 @@
       wake: {
         tag: "Cold Open",
         art: "exterior",
-        text: "Ark Zero drifts through a starfield so quiet it feels rehearsed. Then the ship intercom clears its throat and says, with terrible calm, PASSENGER DETECTED WHERE NO PASSENGER WAS SCHEDULED.",
+        text: "The Echo drifts through a starfield so quiet it feels rehearsed. Then the ship intercom clears its throat and says, with terrible calm, PASSENGER DETECTED WHERE NO PASSENGER WAS SCHEDULED.",
         note: "The lab door was not a door. It was a shipping label with ambition.",
         choices: [
           { label: "Wake the Suit", next: "suit", className: "primary", effect: { log: "Your helmet lights up and immediately asks for a password you do not know." } },
@@ -487,7 +487,7 @@
       garden: {
         tag: "Garden Core",
         art: "garden",
-        text: "At the center of Ark Zero, a full garden grows under ship lights. The tree in the middle has roots wrapped around the floor panels like it has been holding the ship together out of spite and photosynthesis.",
+        text: "At the center of The Echo, a full garden grows under ship lights. The tree in the middle has roots wrapped around the floor panels like it has been holding the ship together out of spite and photosynthesis.",
         note: "The plant beds are labeled FOOD, OXYGEN, and DO NOT TEACH THIS ONE NUMBERS.",
         choices: [
           { label: "Ask the Tree Nicely", next: "tree", className: "primary", effect: { oxygen: 8, item: "Green Clearance", log: "The garden gives you breathable air and a very pointed leaf." } },
@@ -528,7 +528,7 @@
         tag: "Living Map",
         art: "garden",
         text: "The garden tree opens a panel in its bark and reveals a route map written in sap, starlight, and one tiny sketch of Lab Zero. The destination is marked HOME? in handwriting that does not trust punctuation.",
-        note: "Ark Zero remembers Lab Zero. It may even miss it.",
+        note: "The Echo remembers Lab Zero. It may even miss it.",
         choices: [
           { label: "Take the Sap Map", next: "reactor", className: "primary", effect: { item: "Sap Map", luck: 1, log: "You take the map. Your glove now smells like future trouble." } },
           { label: "Return to Bridge", next: "bridge", effect: { log: "The tree lets you go after making eye contact with your oxygen meter." } }
@@ -547,8 +547,8 @@
       jump: {
         tag: "Jump Burn",
         art: "exterior",
-        text: "Ark Zero turns toward a corridor of stars that was not there a minute ago. The engines flare blue. Somewhere behind you, the garden braces, the aviary clicks, and Lab Zero appears on the map like a place pretending it did not miss you.",
-        note: "End concept: Issue #1 can become a ship-room adventure about getting Ark Zero home, or discovering why it left.",
+        text: "The Echo turns toward a corridor of stars that was not there a minute ago. The engines flare blue. Somewhere behind you, the garden braces, the aviary clicks, and Lab Zero appears on the map like a place pretending it did not miss you.",
+        note: "End concept: Issue #1 can become a ship-room adventure about getting The Echo home, or discovering why it left.",
         choices: [
           { label: "Restart Issue #1", next: "wake", className: "primary", effect: { reset: true } },
           { label: "Comic Menu", href: "index.html" }
