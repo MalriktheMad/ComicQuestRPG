@@ -169,11 +169,25 @@
     .actor-sprite {
       position: absolute;
       right: 18px;
-      bottom: 48px;
-      width: min(220px, 32%);
+      bottom: 52px;
+      width: min(150px, 22%);
+      max-height: calc(100% - 88px);
       min-height: 0;
       object-fit: contain;
       filter: drop-shadow(5px 8px 0 rgba(0, 0, 0, 0.72));
+    }
+
+    .actor-sprite.sprite-wide {
+      width: min(260px, 34%);
+    }
+
+    .actor-sprite.sprite-medium {
+      width: min(190px, 26%);
+    }
+
+    .actor-sprite.sprite-sleep {
+      width: min(240px, 34%);
+      bottom: 40px;
     }
 
     .actor-sprite.is-hidden {
@@ -354,6 +368,22 @@
       .art-frame img {
         min-height: 280px;
       }
+
+      .actor-sprite {
+        right: 12px;
+        bottom: 46px;
+        width: min(120px, 26%);
+        max-height: calc(100% - 76px);
+      }
+
+      .actor-sprite.sprite-wide,
+      .actor-sprite.sprite-sleep {
+        width: min(190px, 42%);
+      }
+
+      .actor-sprite.sprite-medium {
+        width: min(150px, 34%);
+      }
     }
   </style>
 </head>
@@ -448,31 +478,38 @@
     const sprites = {
       idle: {
         src: "assets/Issue%20%231/panels/cosmonaut-idle.png",
-        alt: "A small cosmonaut stands in a cream-colored space suit."
+        alt: "A small cosmonaut stands in a cream-colored space suit.",
+        className: "sprite-medium"
       },
       walk: {
         src: "assets/Issue%20%231/panels/cosmonaut-walk.png",
-        alt: "A small cosmonaut walking cycle."
+        alt: "A small cosmonaut walking cycle.",
+        className: "sprite-wide"
       },
       ladder: {
         src: "assets/Issue%20%231/panels/cosmonaut-ladder.png",
-        alt: "A small cosmonaut climbing a ladder."
+        alt: "A small cosmonaut climbing a ladder.",
+        className: "sprite-wide"
       },
       repair: {
         src: "assets/Issue%20%231/panels/cosmonaut-repair.png",
-        alt: "A small cosmonaut repairing equipment."
+        alt: "A small cosmonaut repairing equipment.",
+        className: "sprite-wide"
       },
       console: {
         src: "assets/Issue%20%231/panels/cosmonaut-console.png",
-        alt: "A small cosmonaut operating a console."
+        alt: "A small cosmonaut operating a console.",
+        className: "sprite-wide"
       },
       carry: {
         src: "assets/Issue%20%231/panels/cosmonaut-carry.png",
-        alt: "A small cosmonaut carrying cargo."
+        alt: "A small cosmonaut carrying cargo.",
+        className: "sprite-wide"
       },
       sleep: {
         src: "assets/Issue%20%231/panels/cosmonaut-sleep.png",
-        alt: "A small cosmonaut sleeping in a bunk."
+        alt: "A small cosmonaut sleeping in a bunk.",
+        className: "sprite-sleep"
       }
     };
 
@@ -649,9 +686,9 @@
         const sprite = sprites[scene.sprite];
         actorSprite.src = sprite.src;
         actorSprite.alt = sprite.alt;
-        actorSprite.classList.remove("is-hidden");
+        actorSprite.className = `actor-sprite ${sprite.className || ""}`.trim();
       } else {
-        actorSprite.classList.add("is-hidden");
+        actorSprite.className = "actor-sprite is-hidden";
       }
       storyText.textContent = scene.text;
       frameNote.textContent = scene.note;

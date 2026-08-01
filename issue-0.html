@@ -223,6 +223,35 @@
 
     .story-frame {
       padding: 14px;
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .speaker-card {
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+    }
+
+    .speaker-card img {
+      width: 82px;
+      height: 82px;
+      border: 3px solid var(--line);
+      border-radius: 6px;
+      object-fit: cover;
+      background: #050508;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .speaker-name {
+      color: var(--candle);
+      font-size: 0.72rem;
+      font-weight: 900;
+      line-height: 1.1;
+      text-align: center;
+      text-transform: uppercase;
     }
 
     .frame-caption {
@@ -378,6 +407,21 @@
         grid-template-columns: 1fr;
       }
 
+      .story-frame {
+        grid-template-columns: 1fr;
+      }
+
+      .speaker-card {
+        grid-template-columns: 54px minmax(0, max-content);
+        justify-content: start;
+        align-items: center;
+      }
+
+      .speaker-card img {
+        width: 54px;
+        height: 54px;
+      }
+
       .title-block h1 {
         text-shadow:
           0 0 16px rgba(143, 92, 255, 0.72),
@@ -518,41 +562,68 @@
       }
     };
 
+    const portraitAssets = {
+      narrator: artAssets.moon,
+      littlewing: artAssets.duoCity,
+      cricket: artAssets.cricket || {
+        src: "assets/Issue%20%230/panels/cricket-portrait.png",
+        alt: "Wing Master Cricket portrait.",
+        caption: "Wing Master Cricket"
+      },
+      lab: artAssets.console,
+      player: artAssets.relic
+    };
+
     const scenes = {
       intro: {
         tag: "Issue #0",
         art: "cover",
-        text: "Before Lab Zero had a menu, before Ark Zero had a course, Littlewing and Wing Master Cricket watched the city from a roof that smelled like rain, old metal, and somebody else's terrible plan.",
-        frame: { note: "Panel note: the moon is purple because subtlety called in sick." },
+        speaker: { name: "Narrator", portrait: "narrator" },
+        text: "On a purple-moon roof above Black Candle City, two birds wait for the one person Lab Zero did not build a lock against. That person is you, unfortunately, and the thing in your pocket has started glowing.",
+        frame: { note: "Issue #0: Littlewing and Wing Master Cricket recruit the accidental holder of the Panel Key." },
         choices: [
-          { label: "Approach Littlewing", next: "littlewing", className: "primary", effect: { log: "Littlewing taps the panel border with one tiny foot." } },
-          { label: "Pretend This Is Normal", next: "alley", className: "secondary", effect: { luck: 1, log: "You commit to the ancient strategy of walking away from plot." } }
+          { label: "Meet the Birds", next: "littlewing", className: "primary", effect: { log: "Littlewing taps the panel border with one tiny foot." } },
+          { label: "Walk Away Immediately", next: "alley", className: "secondary", effect: { luck: 1, log: "You attempt to leave the premise before it finishes loading." } }
         ]
       },
       littlewing: {
         tag: "Littlewing",
         art: "duoPerch",
-        text: "Littlewing looks you up and down, then lets Wing Master Cricket give the briefing. Cricket points at a map, a red X, and one doodle that might be a door or a threat with hinges.",
-        frame: { note: "Translation pending. Confidence high. Manners low. Cricket has already solved half the problem and forgiven none of it." },
+        speaker: { name: "Littlewing", portrait: "littlewing" },
+        text: "Littlewing inspects you, the glowing Panel Key, and your deeply average survival instincts. He chirps once. Somehow the chirp says: acceptable courier, questionable posture, do not drop the magic rectangle.",
+        frame: { note: "Littlewing talks like a mission commander who can fit inside a lunchbox." },
         choices: [
-          { label: "Respect the Briefing", next: "threshold", className: "primary", effect: { grit: 1, item: "Littlewing's Approval", log: "You earn Littlewing's suspicious approval." } },
-          { label: "Ask for the Map", next: "mapRoom", className: "secondary", effect: { luck: 1, log: "Cricket points at the map like you should apologize to cartography." } }
+          { label: "Respect the Bird", next: "mapRoom", className: "primary", effect: { grit: 1, item: "Littlewing's Approval", log: "You earn Littlewing's suspicious approval." } },
+          { label: "Ask Who Is In Charge", next: "briefing", className: "secondary", effect: { luck: 1, log: "Littlewing looks toward Cricket with the air of someone outsourcing patience." } }
+        ]
+      },
+      briefing: {
+        tag: "Wing Master Cricket",
+        art: "duoPerch",
+        speaker: { name: "Cricket", portrait: "cricket" },
+        text: "Wing Master Cricket gives the actual briefing. Lab Zero is waking the Balance Engine early. The birds can reach the lab, but only your Panel Key can open the codex vault without triggering the Ark Zero launch sequence.",
+        frame: { note: "Cricket has the calm authority of someone who has already survived the first three drafts." },
+        choices: [
+          { label: "Take the Mission", next: "mapRoom", className: "primary", effect: { item: "Mission Brief", log: "Cricket assigns you one impossible errand and zero emotional support." } },
+          { label: "Ask About Ark Zero", next: "console", className: "secondary", effect: { grit: 1, log: "The name Ark Zero makes the Panel Key hum like it heard its own gossip." } }
         ]
       },
       mapRoom: {
         tag: "Cricket's Map",
         art: "map",
-        text: "Wing Master Cricket unfolds the plan on a wall nobody remembers building. The red X marks Lab Zero. The smaller X marks where you are standing. The tiny third X is labeled IF THINGS GET FUNNY.",
-        frame: { note: "Things are already funny. The map is being generous." },
+        speaker: { name: "Cricket", portrait: "cricket" },
+        text: "Cricket unfolds a map of Lab Zero access points: front door, service vent, roofline, and one route labeled FOR WHEN LITTLEWING GETS IDEAS. The red X marks the codex vault. The tiny skull marks paperwork.",
+        frame: { note: "The mission is simple: get in, recover the Cricket Tag, stop the Balance Engine, leave before the lab notices it has a plot." },
         choices: [
           { label: "Follow the Red X", next: "threshold", className: "primary", effect: { item: "Cricket's Map", log: "You memorize the map, then pretend the map did not memorize you back." } },
-          { label: "Take the Rooftops", next: "skyline", className: "secondary", effect: { luck: 1, log: "Littlewing chooses the scenic route and the laws of gravity look away." } }
+          { label: "Take Littlewing's Route", next: "skyline", className: "secondary", effect: { luck: 1, log: "Littlewing chooses the scenic route and gravity files a complaint." } }
         ]
       },
       skyline: {
         tag: "Skywire",
         art: "skywire",
-        text: "Littlewing dives through the city wires, turning alleys into shortcuts and rooftops into punctuation. Wing Master Cricket follows with the calm of someone who has done this in worse weather.",
+        speaker: { name: "Littlewing", portrait: "littlewing" },
+        text: "Littlewing dives through the city wires, turning alleys into shortcuts and rooftops into punctuation. Cricket follows with the calm of someone who has already calculated the fall damage.",
         frame: { note: "Travel tip: never chase a bird who knows the panel borders personally." },
         choices: [
           { label: "Drop Toward Lab Zero", next: "threshold", className: "primary", effect: { grit: 1, log: "You arrive above the Lab Zero door with almost all of your original organs." } },
@@ -562,8 +633,9 @@
       threshold: {
         tag: "Lab Zero Door",
         art: "vent",
-        text: "The official Lab Zero entrance has guards, locks, and a sign that says AUTHORIZED FEATHERS ONLY. Littlewing ignores all three and shows you the service vent with the smugness of a locksmith in a bird suit.",
-        frame: { note: "The vent is small, judgmental, and somehow still less rude than the front door." },
+        speaker: { name: "Littlewing", portrait: "littlewing" },
+        text: "The official Lab Zero entrance has guards, locks, and a sign that says AUTHORIZED FEATHERS ONLY. Littlewing ignores all three and shows you the service vent, because every serious secret lab has one embarrassing circle in the wall.",
+        frame: { note: "The Panel Key warms when it gets near the vent. That is either good design or terrible manners." },
         choices: [
           { label: "Use the Service Vent", next: "lab", className: "primary", effect: { log: "You enter through the least official circle in the wall." } },
           { label: "Try the Guard Door", next: "guards", className: "secondary", effect: { hp: -4, grit: 1, log: "The guards notice your heroic lack of paperwork." } }
@@ -572,6 +644,7 @@
       guards: {
         tag: "Guard Door",
         art: "guards",
+        speaker: { name: "Narrator", portrait: "narrator" },
         text: "Two Lab Zero guards step out under purple light. Their helmets glow red. Their posture says they have never laughed at a joke without submitting a form first.",
         frame: { note: "Littlewing makes direct eye contact with the nearest security policy." },
         choices: [
@@ -582,88 +655,97 @@
       lab: {
         tag: "Lab Zero",
         art: "console",
-        text: "Inside Lab Zero, a console opens one purple eye. It knows Littlewing. It knows Wing Master Cricket. It knows you mostly as A PERSON WHO ARRIVED WITH THE BIRDS, which is not reassuring but does get you past the tutorial.",
-        frame: { note: "Lab Zero is union-built from bad omens, old passwords, and one very observant screen." },
+        speaker: { name: "Lab Zero", portrait: "lab" },
+        text: "Inside Lab Zero, a console opens one purple eye. It recognizes Littlewing. It recognizes Cricket. It recognizes you as PANEL KEY HOLDER, TEMPORARY, PROBABLY CONFUSED.",
+        frame: { note: "The lab is not alive. It just behaves in every inconvenient way an alive thing would." },
         choices: [
-          { label: "Press the Shiny Button", next: "button", className: "primary", effect: { hp: -12, level: 1, item: "Sparking Cape", log: "The button explodes into a useful cape." } },
-          { label: "Read the Codex", next: "codex", effect: { grit: 1, log: "The console opens a file it probably should have hidden better." } }
+          { label: "Open the Codex Vault", next: "codex", className: "primary", effect: { grit: 1, log: "The Panel Key opens a file the lab definitely meant to hide." } },
+          { label: "Press the Shiny Button", next: "button", effect: { hp: -12, level: 1, item: "Sparking Cape", log: "The button explodes into a useful cape. This helps nobody." } }
         ]
       },
       alley: {
         tag: "Nope Alley",
         art: "cityDive",
-        text: "You leave through an alley that immediately becomes three alleys wearing one coat. Littlewing dives between the buildings, which feels rude until you realize he is showing you the exit.",
-        frame: { note: "This alley is legally a maze and emotionally a prank." },
+        speaker: { name: "Narrator", portrait: "narrator" },
+        text: "You leave through an alley that immediately becomes three alleys wearing one coat. The city does not stop you from quitting. It simply loops you past a suspicious voucher and waits.",
+        frame: { note: "This is the wrong way, but Issue #0 is polite enough to make it useful." },
         choices: [
-          { label: "Take the Side Quest Coupon", next: "coupon", className: "primary", effect: { item: "Side Quest Coupon", log: "You pocket a coupon for future trouble." } },
+          { label: "Take the Lab Voucher", next: "coupon", className: "primary", effect: { item: "Lab Voucher", log: "You pocket a voucher stamped EMERGENCY NARRATIVE USE ONLY." } },
           { label: "Go Back Before It Gets Weirder", next: "threshold", effect: { log: "The alley folds back toward Lab Zero." } }
         ]
       },
       button: {
         tag: "KRAK-BOOM",
         art: "robot",
-        text: "Littlewing hits the guard drone like a feathered lawsuit. The robot produces one startled exclamation mark, then reconsiders every career choice that led to this roof.",
-        frame: { note: "Littlewing has OSHA energy now, if OSHA allowed dramatic dives." },
+        speaker: { name: "Littlewing", portrait: "littlewing" },
+        text: "Littlewing hits the guard drone like a feathered lawsuit. The robot produces one startled exclamation mark, then reconsiders every career choice that led to guarding a bird-shaped problem.",
+        frame: { note: "This is why Cricket wrote DO NOT IMPROVISE on the map." },
         choices: [
-          { label: "Strike a Hero Pose", next: "pose", className: "primary", effect: { luck: 1, log: "The pose works better than expected." } },
+          { label: "Call the Maneuver", next: "pose", className: "primary", effect: { luck: 1, log: "The maneuver works better than expected." } },
           { label: "Blame the Console", next: "console", effect: { log: "You point at the console. The console points back." } }
         ]
       },
       console: {
-        tag: "The Console",
+        tag: "Balance Engine",
         art: "console",
-        text: "The console displays your stats, your likely mistakes, and a menu option called BEAT GAME NOW? It is grayed out, then notices Littlewing staring at it and becomes clickable out of fear.",
-        frame: { note: "Current build status: haunted, cooperative, and increasingly bird-aware." },
+        speaker: { name: "Lab Zero", portrait: "lab" },
+        text: "The Balance Engine is already counting down. If it finishes, Lab Zero will open a path to Ark Zero before the ship is ready, which sounds dramatic until you remember unready ships contain rooms, people, and consequences.",
+        frame: { note: "Current build status: haunted, cooperative, and increasingly aware of launch windows." },
         choices: [
-          { label: "Run the Win Protocol", next: "winProtocol", className: "primary", effect: { level: 1, log: "You run the win protocol. The lab begins applauding in binary." } },
+          { label: "Use the Panel Key", next: "winProtocol", className: "primary", effect: { level: 1, log: "You slot the Panel Key into a machine that clearly expected someone taller." } },
           { label: "Follow the Sparks", next: "alley", className: "secondary", effect: { log: "The sparks lead you back toward the alley panels." } }
         ]
       },
       codex: {
         tag: "Codex Entry",
         art: "codex",
+        speaker: { name: "Lab Zero", portrait: "lab" },
         text: "LAB ZERO CODEX ENTRY: SUBJECT LITTLE-WING. CLASS: BIRD ASSASSIN. STATUS: ACTIVE. PARTNER: WING MASTER CRICKET. MISSION: PROTECT THE BALANCE AT ALL COSTS.",
-        frame: { note: "The console tries to redact the part where Littlewing is absolutely reading over your shoulder." },
+        frame: { note: "Now the job makes sense: the birds are not breaking into Lab Zero. They are breaking back in." },
         choices: [
-          { label: "Pocket the Cricket Tag", next: "coupon", className: "primary", effect: { item: "Cricket Tag", luck: 1, log: "The codex tag prints hot enough to feel official." } },
-          { label: "Ask What Balance Means", next: "console", className: "secondary", effect: { grit: 1, log: "The console pretends not to hear a question that good." } }
+          { label: "Recover the Cricket Tag", next: "console", className: "primary", effect: { item: "Cricket Tag", luck: 1, log: "The codex tag prints hot enough to feel official." } },
+          { label: "Ask What Balance Means", next: "briefing", className: "secondary", effect: { grit: 1, log: "Cricket gives you the look usually reserved for loaded crossbows." } }
         ]
       },
       coupon: {
-        tag: "Coupon Trouble",
+        tag: "Voucher Trouble",
         art: "relic",
-        text: "Fine print appears: VALID FOR ONE HEROIC COMPLICATION. Littlewing drops a purple Lab Zero tag beside it, and suddenly the coupon looks less like a joke and more like a key trying to stay funny.",
-        frame: { note: "Never accept paperwork that has reflexes." },
+        speaker: { name: "Player", portrait: "player" },
+        text: "The voucher reads: VALID FOR ONE EMERGENCY RE-ENTRY, ONE HEROIC COMPLICATION, OR ONE SNACK OF EQUAL OR LESSER DESTINY. Littlewing drops a purple tag beside it, and the paper starts acting official.",
+        frame: { note: "Never accept paperwork that has reflexes, unless the plot is stuck." },
         choices: [
-          { label: "Cash It In", next: "couponCash", className: "primary", effect: { hp: -8, level: 1, item: "Mystery IOU", log: "The coupon becomes a promise from the plot." } },
+          { label: "Cash It In", next: "couponCash", className: "primary", effect: { hp: -8, level: 1, item: "Emergency Re-entry", log: "The voucher becomes a promise from the plot." } },
           { label: "Return to the Lab", next: "lab", effect: { log: "You carry the coupon back to Lab Zero." } }
         ]
       },
       couponCash: {
-        tag: "Complication Paid",
+        tag: "Re-entry Paid",
         art: "doorBreach",
-        text: "The coupon tears itself in half and opens a tiny legal portal. Littlewing does not wait for permission. He hits the door in a purple flash and the building briefly remembers it is in a comic.",
+        speaker: { name: "Littlewing", portrait: "littlewing" },
+        text: "The voucher tears itself in half and opens a tiny legal portal. Littlewing does not wait for permission. He hits the door in a purple flash and the building briefly remembers it is in a comic.",
         frame: { note: "The plot now owes you exactly one dramatic entrance." },
         choices: [
-          { label: "Enter the Legal Portal", next: "winProtocol", className: "primary", effect: { grit: 1, log: "You step through the smallest possible loophole." } },
+          { label: "Enter the Legal Portal", next: "console", className: "primary", effect: { grit: 1, log: "You step through the smallest possible loophole." } },
           { label: "Retreat with Dignity", next: "threshold", className: "secondary", effect: { log: "You retreat with most of your dignity." } }
         ]
       },
       pose: {
-        tag: "Splash Pose",
+        tag: "Two-Bird Maneuver",
         art: "flight",
-        text: "You hit the pose. The panel widens. The soundtrack arrives six seconds late but with confidence. Littlewing calls the shot, Cricket takes the angle, and every broken machine in Lab Zero mistakes teamwork for leadership.",
-        frame: { note: "Achievement unlocked: improbable composition." },
+        speaker: { name: "Cricket", portrait: "cricket" },
+        text: "Cricket calls the angle. Littlewing takes the dive. You hold the Panel Key up at exactly the wrong height, which somehow makes it the right height. The guard drone drops, and the codex vault unlocks.",
+        frame: { note: "Achievement unlocked: improbable teamwork." },
         choices: [
-          { label: "Accept Leadership", next: "winProtocol", className: "primary", effect: { level: 1, item: "Unlicensed Leadership", log: "Lab Zero accepts your extremely temporary command." } },
+          { label: "Open the Vault", next: "codex", className: "primary", effect: { level: 1, item: "Vault Access", log: "Lab Zero accepts your extremely temporary clearance." } },
           { label: "Ask Littlewing First", next: "littlewing", className: "secondary", effect: { log: "Littlewing pretends this was his plan." } }
         ]
       },
       winProtocol: {
-        tag: "You Beat It?",
+        tag: "Balance Held",
         art: "codex",
-        text: "Against every reasonable forecast, you beat the prototype. Lab Zero unlocks the codex file it spent all issue pretending was not important. Little-Wing. Wing Master Cricket. Protect the balance. At all costs.",
-        frame: { note: "This is where the next game starts smiling, and where Ark Zero starts warming its engines." },
+        speaker: { name: "Lab Zero", portrait: "lab" },
+        text: "The Panel Key seals the Balance Engine one second before Ark Zero launches early. Lab Zero opens a new menu anyway, because apparently stopping a disaster still counts as progress.",
+        frame: { note: "Issue #0 closes the loop: the birds protected the balance, and Ark Zero is now awake on purpose." },
         choices: [
           { label: "Open Lab Zero Menu", href: "lab-zero.html", className: "primary", effect: { log: "A new Lab Zero link appears in the smoke." } },
           { label: "Stay in Comic Quest", next: "finale", className: "secondary", effect: { log: "You decide not to trust a door that celebrates." } }
@@ -672,8 +754,9 @@
       finale: {
         tag: "End of Issue #0",
         art: "moon",
-        text: "The page ends with two silhouettes crossing the purple moon. The city below thinks the story is over. Littlewing and Wing Master Cricket know better, because somewhere in Lab Zero a ship has just remembered your name.",
-        frame: { note: "End card: Issue #0 now has receipts." },
+        speaker: { name: "Narrator", portrait: "narrator" },
+        text: "The page ends with two silhouettes crossing the purple moon. Below them, Lab Zero locks the codex vault. Above them, Ark Zero receives a clean launch signal. Your Panel Key goes quiet, which is never the same as harmless.",
+        frame: { note: "End card: the story now knows where it is going." },
         choices: [
           { label: "Restart Demo", next: "intro", className: "primary", effect: { reset: true } },
           { label: "Pocket Check", href: "one-cig.html" }
@@ -731,6 +814,24 @@
       const storyFrame = document.createElement("div");
       storyFrame.className = "story-frame";
 
+      const speaker = scene.speaker || { name: "Narrator", portrait: "narrator" };
+      const portrait = portraitAssets[speaker.portrait] || art;
+      const speakerCard = document.createElement("div");
+      speakerCard.className = "speaker-card";
+
+      const speakerImage = document.createElement("img");
+      speakerImage.src = portrait.src;
+      speakerImage.alt = portrait.alt;
+
+      const speakerName = document.createElement("span");
+      speakerName.className = "speaker-name";
+      speakerName.textContent = speaker.name;
+
+      speakerCard.append(speakerImage, speakerName);
+
+      const storyText = document.createElement("div");
+      storyText.className = "story-text";
+
       const caption = document.createElement("p");
       caption.className = "frame-caption";
       caption.textContent = scene.text;
@@ -739,7 +840,8 @@
       note.className = "frame-note";
       note.textContent = scene.frame?.note || "";
 
-      storyFrame.append(caption, note);
+      storyText.append(caption, note);
+      storyFrame.append(speakerCard, storyText);
       panel.append(artFrame, storyFrame);
       choiceFramesEl.appendChild(panel);
 

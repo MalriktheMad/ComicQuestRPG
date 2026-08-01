@@ -42,42 +42,21 @@ The comic selector uses this shelf image:
 assets/ComicShelf.png
 ```
 
-Issue #1 uses these concept images:
-
-```text
-assets/Issue #1/Ark Zero.png
-assets/Issue #1/Arkextspace.png
-assets/Issue #1/Cosmonaut.png
-```
-
-Issue #1 also has cropped playable panel assets in:
+Issue #1 uses cropped playable panel assets in:
 
 ```text
 assets/Issue #1/panels/
 ```
 
-Issue #0 uses this image:
+Issue #0 uses cropped playable panels in:
 
 ```text
-assets/Issue #0/littlewing-lab.png
-```
-
-Issue #0 now also has a source comic sheet, a codex tag, and cropped playable panels:
-
-```text
-assets/Issue #0/issue #0.png
-assets/Issue #0/crickettag.png
 assets/Issue #0/panels/
 ```
 
-Current export:
+Source sheets and backups can live outside the repo. The web build currently references only the shelf image and the issue panel folders.
 
-```text
-700 x 564 pixels
-PNG
-```
-
-To swap the picture, replace that file with a new image using the same name. That is the safest option because no code changes are needed.
+To swap issue art, replace or add files inside the matching `panels/` folder and update that issue page's asset map.
 
 ## Recommended Production Art
 
