@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Issue #0 - Comic Quest RPG</title>
+  <style>
+    :root {
+      --void: #050508;
+      --ink: #0d0d13;
+      --panel: #12121c;
+      --panel-soft: #191928;
+      --text: #f7f4ff;
+      --muted: #c9c3dd;
+      --line: #f2edff;
+      --candle: #f8d56b;
+      --flame: #ff8f3d;
+      --violet: #8f5cff;
+      --purple: #4b1d86;
+      --blue: #1b6fd6;
+      --green: #5ee08a;
+      --shadow: rgba(0, 0, 0, 0.62);
+      --glow: rgba(143, 92, 255, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(143, 92, 255, 0.28), transparent 28%),
+        radial-gradient(circle at 82% 12%, rgba(27, 111, 214, 0.26), transparent 25%),
+        radial-gradient(circle at 52% 92%, rgba(248, 213, 107, 0.12), transparent 26%),
+        linear-gradient(135deg, #020204 0%, #0b0714 36%, #08101e 72%, #000 100%);
+      color: var(--text);
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      color: var(--text);
+      font-size: clamp(2.2rem, 6vw, 4.8rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 18px rgba(143, 92, 255, 0.72),
+        4px 4px 0 #251044,
+        7px 7px 0 #000;
+    }
+
+    .title-block p {
+      margin: 12px 0 0;
+      max-width: 620px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .choice-btn,
+    .menu-link,
+    .utility-btn {
+      border: 3px solid var(--line);
+      border-radius: 6px;
+      background: linear-gradient(135deg, #171729, #0b0b13);
+      color: var(--text);
+      box-shadow: 4px 4px 0 #000, 0 0 18px rgba(143, 92, 255, 0.18);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 900;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+    }
+
+    .choice-btn,
+    .menu-link,
+    .utility-btn {
+      padding: 14px 16px;
+    }
+
+    .choice-btn:hover,
+    .menu-link:hover,
+    .utility-btn:hover,
+    .choice-btn:focus-visible,
+    .menu-link:focus-visible,
+    .utility-btn:focus-visible {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      box-shadow: 2px 2px 0 #000, 0 0 24px var(--glow);
+      transform: translate(2px, 2px);
+      outline: none;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .menu-link {
+      display: inline-block;
+      flex: 0 0 auto;
+      font-size: 0.9rem;
+    }
+
+    .comic-panel,
+    .stats-panel,
+    .log-panel {
+      border: 5px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.06), transparent 40%),
+        var(--panel);
+      box-shadow: 10px 10px 0 var(--shadow), 0 0 34px rgba(143, 92, 255, 0.18);
+      color: var(--text);
+    }
+
+    .comic-panel {
+      min-height: 430px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .comic-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(120deg, transparent 0%, rgba(143, 92, 255, 0.12) 48%, transparent 75%);
+      background-size: 12px 12px, 100% 100%;
+      pointer-events: none;
+    }
+
+    .scene-tag {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border: 3px solid var(--line);
+      background: linear-gradient(135deg, var(--purple), #181832);
+      color: var(--text);
+      font-weight: 900;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0 #000, 0 0 20px rgba(143, 92, 255, 0.36);
+    }
+
+    .choice-frames {
+      position: relative;
+      margin-top: 4px;
+    }
+
+    .choice-frame {
+      min-height: 360px;
+      border: 4px solid var(--line);
+      border-radius: 6px;
+      background:
+        linear-gradient(135deg, rgba(248, 213, 107, 0.16), transparent 34%),
+        linear-gradient(160deg, rgba(143, 92, 255, 0.16), rgba(5, 5, 8, 0.9)),
+        repeating-linear-gradient(-8deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 9px);
+      box-shadow: 5px 5px 0 #000;
+      overflow: hidden;
+      padding: 12px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .art-frame,
+    .story-frame {
+      border: 3px solid var(--line);
+      border-radius: 6px;
+      background: rgba(5, 5, 8, 0.72);
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    .art-frame {
+      position: relative;
+      min-height: 190px;
+      overflow: hidden;
+      background: #0b0b13;
+    }
+
+    .art-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+      object-fit: cover;
+    }
+
+    .art-placeholder {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      max-width: min(280px, calc(100% - 24px));
+      border: 2px solid #000;
+      background: rgba(248, 213, 107, 0.88);
+      color: #140c00;
+      box-shadow: 3px 3px 0 #000;
+      font-size: 0.72rem;
+      font-weight: 900;
+      line-height: 1.2;
+      padding: 6px 8px;
+      text-transform: uppercase;
+    }
+
+    .story-frame {
+      padding: 14px;
+    }
+
+    .frame-caption {
+      max-width: 760px;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      font-weight: 900;
+      line-height: 1.42;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .frame-note {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .choices {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .choice-btn.primary {
+      background: linear-gradient(135deg, #5a20a8, #1b6fd6);
+      color: #fff;
+    }
+
+    .choice-btn.secondary {
+      background: linear-gradient(135deg, #101625, #30305b);
+      color: #fff;
+    }
+
+    .choice-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.62;
+      transform: none;
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    aside {
+      display: grid;
+      gap: 18px;
+    }
+
+    .stats-panel,
+    .log-panel {
+      padding: 18px;
+    }
+
+    .panel-title {
+      margin: 0 0 14px;
+      border-bottom: 3px solid var(--line);
+      padding-bottom: 8px;
+      color: var(--text);
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0;
+      color: var(--text);
+      font-weight: 900;
+    }
+
+    .meter {
+      height: 14px;
+      overflow: hidden;
+      border: 3px solid var(--line);
+      border-radius: 999px;
+      background: #050508;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--green), var(--candle));
+      transition: width 180ms ease;
+    }
+
+    .inventory {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .item-chip {
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: rgba(248, 213, 107, 0.14);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .log-list {
+      min-height: 92px;
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .utility-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .utility-btn {
+      padding: 10px;
+      font-size: 0.82rem;
+      background: linear-gradient(135deg, #171729, #0b0b13);
+    }
+
+    @media (max-width: 860px) {
+      header,
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        display: grid;
+      }
+
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: min(100% - 20px, 1120px);
+        padding: 18px 0;
+      }
+
+      .comic-panel {
+        padding: 18px;
+      }
+
+      .choices,
+      .utility-row {
+        grid-template-columns: 1fr;
+      }
+
+      .title-block h1 {
+        text-shadow:
+          0 0 16px rgba(143, 92, 255, 0.72),
+          3px 3px 0 #251044,
+          5px 5px 0 #000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="title-block">
+        <h1>Comic Quest</h1>
+        <p>Issue #0 for brave experiments, bad decisions, and future portals.</p>
+      </div>
+      <a class="menu-link" href="index.html">Comic Menu</a>
+    </header>
+
+    <section class="game-grid" aria-label="Comic Quest game">
+      <div class="comic-panel">
+        <div id="scene-tag" class="scene-tag">Issue #0</div>
+        <div id="choice-frames" class="choice-frames" aria-label="Upcoming comic frames"></div>
+        <div id="choices" class="choices"></div>
+      </div>
+
+      <aside aria-label="Hero status">
+        <section class="stats-panel">
+          <h2 class="panel-title">Hero Sheet</h2>
+          <div class="stat-row"><span>HP</span><span id="hp-value">100</span></div>
+          <div class="meter" aria-hidden="true"><span id="hp-meter"></span></div>
+          <div class="stat-row"><span>Level</span><span id="level-value">1</span></div>
+          <div class="stat-row"><span>Luck</span><span id="luck-value">3</span></div>
+          <div class="stat-row"><span>Grit</span><span id="grit-value">2</span></div>
+          <div class="inventory" id="inventory"></div>
+          <div class="utility-row">
+            <button class="utility-btn" id="save-btn" type="button">Save</button>
+            <button class="utility-btn" id="reset-btn" type="button">Reset</button>
+          </div>
+        </section>
+
+        <section class="log-panel">
+          <h2 class="panel-title">Quest Log</h2>
+          <ul id="quest-log" class="log-list"></ul>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const initialState = {
+      hp: 100,
+      level: 1,
+      luck: 3,
+      grit: 2,
+      inventory: ["Panel Key"],
+      log: ["The first page turns."],
+      scene: "intro"
+    };
+
+    let state = loadGame() || structuredClone(initialState);
+
+    const artAssets = {
+      cover: {
+        src: "assets/Issue%20%230/panels/issue0-cover-rooftop.png",
+        alt: "Littlewing and Wing Master Cricket watch a purple moon over the city.",
+        caption: "Rooftop, before the lab gets loud"
+      },
+      duoCity: {
+        src: "assets/Issue%20%230/panels/bird-duo-city.png",
+        alt: "Littlewing and Wing Master Cricket stand together above the city.",
+        caption: "Littlewing and Wing Master Cricket"
+      },
+      duoPerch: {
+        src: "assets/Issue%20%230/panels/bird-duo-perch.png",
+        alt: "Littlewing and Wing Master Cricket perch together under a purple sky.",
+        caption: "Briefing perch"
+      },
+      map: {
+        src: "assets/Issue%20%230/panels/map-briefing.png",
+        alt: "Wing Master Cricket points at a rough map marked with a red X.",
+        caption: "Wing Master Cricket's map"
+      },
+      vent: {
+        src: "assets/Issue%20%230/panels/vent-door.png",
+        alt: "Littlewing investigates a round metal vent door in a stone wall.",
+        caption: "Service entrance"
+      },
+      guards: {
+        src: "assets/Issue%20%230/panels/lab-guards.png",
+        alt: "Two armored lab guards stand in a purple-lit doorway.",
+        caption: "Lab Zero threshold"
+      },
+      flight: {
+        src: "assets/Issue%20%230/panels/littlewing-attack-flight.png",
+        alt: "Littlewing and other small birds dive through purple speed lines.",
+        caption: "Littlewing attack pattern"
+      },
+      robot: {
+        src: "assets/Issue%20%230/panels/bird-vs-robot.png",
+        alt: "Littlewing dives toward a startled robot guard.",
+        caption: "Guard encounter"
+      },
+      relic: {
+        src: "assets/Issue%20%230/panels/relic-tag.png",
+        alt: "Littlewing carries a glowing purple tag near a metal canister.",
+        caption: "Recovered Lab Zero tag"
+      },
+      console: {
+        src: "assets/Issue%20%230/panels/eye-console.png",
+        alt: "A Lab Zero console displays a glowing purple eye.",
+        caption: "Lab Zero codex console"
+      },
+      codex: {
+        src: "assets/Issue%20%230/panels/codex-cricket-tag.png",
+        alt: "Lab Zero codex entry for Little-Wing, bird assassin, partner Wing Master Cricket.",
+        caption: "Codex entry unlocked"
+      },
+      skywire: {
+        src: "assets/Issue%20%230/panels/skywire.png",
+        alt: "Littlewing glides along wires above the city.",
+        caption: "Skywire escape"
+      },
+      cityDive: {
+        src: "assets/Issue%20%230/panels/city-dive.png",
+        alt: "Littlewing dives between tall buildings in the purple city.",
+        caption: "Nope Alley airspace"
+      },
+      doorBreach: {
+        src: "assets/Issue%20%230/panels/door-breach.png",
+        alt: "Littlewing bursts through a door in a purple flash.",
+        caption: "Unauthorized dramatic entrance"
+      },
+      moon: {
+        src: "assets/Issue%20%230/panels/moon-silhouettes.png",
+        alt: "Two birds fly as silhouettes against a large purple moon.",
+        caption: "End card"
+      }
+    };
+
+    const scenes = {
+      intro: {
+        tag: "Issue #0",
+        art: "cover",
+        text: "Before Lab Zero had a menu, before Ark Zero had a course, Littlewing and Wing Master Cricket watched the city from a roof that smelled like rain, old metal, and somebody else's terrible plan.",
+        frame: { note: "Panel note: the moon is purple because subtlety called in sick." },
+        choices: [
+          { label: "Approach Littlewing", next: "littlewing", className: "primary", effect: { log: "Littlewing taps the panel border with one tiny foot." } },
+          { label: "Pretend This Is Normal", next: "alley", className: "secondary", effect: { luck: 1, log: "You commit to the ancient strategy of walking away from plot." } }
+        ]
+      },
+      littlewing: {
+        tag: "Littlewing",
+        art: "duoPerch",
+        text: "Littlewing looks you up and down, then lets Wing Master Cricket give the briefing. Cricket points at a map, a red X, and one doodle that might be a door or a threat with hinges.",
+        frame: { note: "Translation pending. Confidence high. Manners low. Cricket has already solved half the problem and forgiven none of it." },
+        choices: [
+          { label: "Respect the Briefing", next: "threshold", className: "primary", effect: { grit: 1, item: "Littlewing's Approval", log: "You earn Littlewing's suspicious approval." } },
+          { label: "Ask for the Map", next: "mapRoom", className: "secondary", effect: { luck: 1, log: "Cricket points at the map like you should apologize to cartography." } }
+        ]
+      },
+      mapRoom: {
+        tag: "Cricket's Map",
+        art: "map",
+        text: "Wing Master Cricket unfolds the plan on a wall nobody remembers building. The red X marks Lab Zero. The smaller X marks where you are standing. The tiny third X is labeled IF THINGS GET FUNNY.",
+        frame: { note: "Things are already funny. The map is being generous." },
+        choices: [
+          { label: "Follow the Red X", next: "threshold", className: "primary", effect: { item: "Cricket's Map", log: "You memorize the map, then pretend the map did not memorize you back." } },
+          { label: "Take the Rooftops", next: "skyline", className: "secondary", effect: { luck: 1, log: "Littlewing chooses the scenic route and the laws of gravity look away." } }
+        ]
+      },
+      skyline: {
+        tag: "Skywire",
+        art: "skywire",
+        text: "Littlewing dives through the city wires, turning alleys into shortcuts and rooftops into punctuation. Wing Master Cricket follows with the calm of someone who has done this in worse weather.",
+        frame: { note: "Travel tip: never chase a bird who knows the panel borders personally." },
+        choices: [
+          { label: "Drop Toward Lab Zero", next: "threshold", className: "primary", effect: { grit: 1, log: "You arrive above the Lab Zero door with almost all of your original organs." } },
+          { label: "Lose the Plot Briefly", next: "alley", className: "secondary", effect: { luck: 1, log: "The city grants you one bonus wrong turn." } }
+        ]
+      },
+      threshold: {
+        tag: "Lab Zero Door",
+        art: "vent",
+        text: "The official Lab Zero entrance has guards, locks, and a sign that says AUTHORIZED FEATHERS ONLY. Littlewing ignores all three and shows you the service vent with the smugness of a locksmith in a bird suit.",
+        frame: { note: "The vent is small, judgmental, and somehow still less rude than the front door." },
+        choices: [
+          { label: "Use the Service Vent", next: "lab", className: "primary", effect: { log: "You enter through the least official circle in the wall." } },
+          { label: "Try the Guard Door", next: "guards", className: "secondary", effect: { hp: -4, grit: 1, log: "The guards notice your heroic lack of paperwork." } }
+        ]
+      },
+      guards: {
+        tag: "Guard Door",
+        art: "guards",
+        text: "Two Lab Zero guards step out under purple light. Their helmets glow red. Their posture says they have never laughed at a joke without submitting a form first.",
+        frame: { note: "Littlewing makes direct eye contact with the nearest security policy." },
+        choices: [
+          { label: "Let Littlewing Handle It", next: "button", className: "primary", effect: { grit: 1, log: "Littlewing becomes a small fast legal problem." } },
+          { label: "Retreat to the Vent", next: "threshold", className: "secondary", effect: { log: "You choose stealth with the confidence of someone outvoted by lasers." } }
+        ]
+      },
+      lab: {
+        tag: "Lab Zero",
+        art: "console",
+        text: "Inside Lab Zero, a console opens one purple eye. It knows Littlewing. It knows Wing Master Cricket. It knows you mostly as A PERSON WHO ARRIVED WITH THE BIRDS, which is not reassuring but does get you past the tutorial.",
+        frame: { note: "Lab Zero is union-built from bad omens, old passwords, and one very observant screen." },
+        choices: [
+          { label: "Press the Shiny Button", next: "button", className: "primary", effect: { hp: -12, level: 1, item: "Sparking Cape", log: "The button explodes into a useful cape." } },
+          { label: "Read the Codex", next: "codex", effect: { grit: 1, log: "The console opens a file it probably should have hidden better." } }
+        ]
+      },
+      alley: {
+        tag: "Nope Alley",
+        art: "cityDive",
+        text: "You leave through an alley that immediately becomes three alleys wearing one coat. Littlewing dives between the buildings, which feels rude until you realize he is showing you the exit.",
+        frame: { note: "This alley is legally a maze and emotionally a prank." },
+        choices: [
+          { label: "Take the Side Quest Coupon", next: "coupon", className: "primary", effect: { item: "Side Quest Coupon", log: "You pocket a coupon for future trouble." } },
+          { label: "Go Back Before It Gets Weirder", next: "threshold", effect: { log: "The alley folds back toward Lab Zero." } }
+        ]
+      },
+      button: {
+        tag: "KRAK-BOOM",
+        art: "robot",
+        text: "Littlewing hits the guard drone like a feathered lawsuit. The robot produces one startled exclamation mark, then reconsiders every career choice that led to this roof.",
+        frame: { note: "Littlewing has OSHA energy now, if OSHA allowed dramatic dives." },
+        choices: [
+          { label: "Strike a Hero Pose", next: "pose", className: "primary", effect: { luck: 1, log: "The pose works better than expected." } },
+          { label: "Blame the Console", next: "console", effect: { log: "You point at the console. The console points back." } }
+        ]
+      },
+      console: {
+        tag: "The Console",
+        art: "console",
+        text: "The console displays your stats, your likely mistakes, and a menu option called BEAT GAME NOW? It is grayed out, then notices Littlewing staring at it and becomes clickable out of fear.",
+        frame: { note: "Current build status: haunted, cooperative, and increasingly bird-aware." },
+        choices: [
+          { label: "Run the Win Protocol", next: "winProtocol", className: "primary", effect: { level: 1, log: "You run the win protocol. The lab begins applauding in binary." } },
+          { label: "Follow the Sparks", next: "alley", className: "secondary", effect: { log: "The sparks lead you back toward the alley panels." } }
+        ]
+      },
+      codex: {
+        tag: "Codex Entry",
+        art: "codex",
+        text: "LAB ZERO CODEX ENTRY: SUBJECT LITTLE-WING. CLASS: BIRD ASSASSIN. STATUS: ACTIVE. PARTNER: WING MASTER CRICKET. MISSION: PROTECT THE BALANCE AT ALL COSTS.",
+        frame: { note: "The console tries to redact the part where Littlewing is absolutely reading over your shoulder." },
+        choices: [
+          { label: "Pocket the Cricket Tag", next: "coupon", className: "primary", effect: { item: "Cricket Tag", luck: 1, log: "The codex tag prints hot enough to feel official." } },
+          { label: "Ask What Balance Means", next: "console", className: "secondary", effect: { grit: 1, log: "The console pretends not to hear a question that good." } }
+        ]
+      },
+      coupon: {
+        tag: "Coupon Trouble",
+        art: "relic",
+        text: "Fine print appears: VALID FOR ONE HEROIC COMPLICATION. Littlewing drops a purple Lab Zero tag beside it, and suddenly the coupon looks less like a joke and more like a key trying to stay funny.",
+        frame: { note: "Never accept paperwork that has reflexes." },
+        choices: [
+          { label: "Cash It In", next: "couponCash", className: "primary", effect: { hp: -8, level: 1, item: "Mystery IOU", log: "The coupon becomes a promise from the plot." } },
+          { label: "Return to the Lab", next: "lab", effect: { log: "You carry the coupon back to Lab Zero." } }
+        ]
+      },
+      couponCash: {
+        tag: "Complication Paid",
+        art: "doorBreach",
+        text: "The coupon tears itself in half and opens a tiny legal portal. Littlewing does not wait for permission. He hits the door in a purple flash and the building briefly remembers it is in a comic.",
+        frame: { note: "The plot now owes you exactly one dramatic entrance." },
+        choices: [
+          { label: "Enter the Legal Portal", next: "winProtocol", className: "primary", effect: { grit: 1, log: "You step through the smallest possible loophole." } },
+          { label: "Retreat with Dignity", next: "threshold", className: "secondary", effect: { log: "You retreat with most of your dignity." } }
+        ]
+      },
+      pose: {
+        tag: "Splash Pose",
+        art: "flight",
+        text: "You hit the pose. The panel widens. The soundtrack arrives six seconds late but with confidence. Littlewing calls the shot, Cricket takes the angle, and every broken machine in Lab Zero mistakes teamwork for leadership.",
+        frame: { note: "Achievement unlocked: improbable composition." },
+        choices: [
+          { label: "Accept Leadership", next: "winProtocol", className: "primary", effect: { level: 1, item: "Unlicensed Leadership", log: "Lab Zero accepts your extremely temporary command." } },
+          { label: "Ask Littlewing First", next: "littlewing", className: "secondary", effect: { log: "Littlewing pretends this was his plan." } }
+        ]
+      },
+      winProtocol: {
+        tag: "You Beat It?",
+        art: "codex",
+        text: "Against every reasonable forecast, you beat the prototype. Lab Zero unlocks the codex file it spent all issue pretending was not important. Little-Wing. Wing Master Cricket. Protect the balance. At all costs.",
+        frame: { note: "This is where the next game starts smiling, and where Ark Zero starts warming its engines." },
+        choices: [
+          { label: "Open Lab Zero Menu", href: "lab-zero.html", className: "primary", effect: { log: "A new Lab Zero link appears in the smoke." } },
+          { label: "Stay in Comic Quest", next: "finale", className: "secondary", effect: { log: "You decide not to trust a door that celebrates." } }
+        ]
+      },
+      finale: {
+        tag: "End of Issue #0",
+        art: "moon",
+        text: "The page ends with two silhouettes crossing the purple moon. The city below thinks the story is over. Littlewing and Wing Master Cricket know better, because somewhere in Lab Zero a ship has just remembered your name.",
+        frame: { note: "End card: Issue #0 now has receipts." },
+        choices: [
+          { label: "Restart Demo", next: "intro", className: "primary", effect: { reset: true } },
+          { label: "Pocket Check", href: "one-cig.html" }
+        ]
+      }
+    };
+
+    const sceneTag = document.getElementById("scene-tag");
+    const choiceFramesEl = document.getElementById("choice-frames");
+    const choicesEl = document.getElementById("choices");
+    const hpValue = document.getElementById("hp-value");
+    const hpMeter = document.getElementById("hp-meter");
+    const levelValue = document.getElementById("level-value");
+    const luckValue = document.getElementById("luck-value");
+    const gritValue = document.getElementById("grit-value");
+    const inventoryEl = document.getElementById("inventory");
+    const questLogEl = document.getElementById("quest-log");
+
+    document.getElementById("save-btn").addEventListener("click", () => {
+      saveGame();
+      addLog("Game saved in this browser.");
+      render();
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      state = structuredClone(initialState);
+      localStorage.removeItem("comicQuestSave");
+      render();
+    });
+
+    function render() {
+      const scene = scenes[state.scene] || scenes.intro;
+      const art = artAssets[scene.art] || artAssets.cover;
+      sceneTag.textContent = scene.tag;
+      choiceFramesEl.innerHTML = "";
+      choicesEl.innerHTML = "";
+
+      const panel = document.createElement("article");
+      panel.className = "choice-frame";
+
+      const artFrame = document.createElement("div");
+      artFrame.className = "art-frame";
+
+      const artImage = document.createElement("img");
+      artImage.className = "art-image";
+      artImage.src = art.src;
+      artImage.alt = art.alt;
+
+      const placeholder = document.createElement("span");
+      placeholder.className = "art-placeholder";
+      placeholder.textContent = art.caption;
+
+      artFrame.append(artImage, placeholder);
+
+      const storyFrame = document.createElement("div");
+      storyFrame.className = "story-frame";
+
+      const caption = document.createElement("p");
+      caption.className = "frame-caption";
+      caption.textContent = scene.text;
+
+      const note = document.createElement("span");
+      note.className = "frame-note";
+      note.textContent = scene.frame?.note || "";
+
+      storyFrame.append(caption, note);
+      panel.append(artFrame, storyFrame);
+      choiceFramesEl.appendChild(panel);
+
+      scene.choices.forEach((choice) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `choice-btn ${choice.className || ""}`.trim();
+        button.textContent = choice.label;
+        button.addEventListener("click", () => choose(choice));
+        choicesEl.appendChild(button);
+      });
+
+      hpValue.textContent = state.hp;
+      hpMeter.style.width = `${Math.max(0, Math.min(100, state.hp))}%`;
+      levelValue.textContent = state.level;
+      luckValue.textContent = state.luck;
+      gritValue.textContent = state.grit;
+
+      inventoryEl.innerHTML = "";
+      state.inventory.forEach((item) => {
+        const chip = document.createElement("span");
+        chip.className = "item-chip";
+        chip.textContent = item;
+        inventoryEl.appendChild(chip);
+      });
+
+      questLogEl.innerHTML = "";
+      state.log.slice(-4).forEach((entry) => {
+        const li = document.createElement("li");
+        li.textContent = entry;
+        questLogEl.appendChild(li);
+      });
+    }
+
+    function choose(choice) {
+      if (choice.href) {
+        window.location.href = choice.href;
+        return;
+      }
+
+      if (choice.effect?.reset) {
+        state = structuredClone(initialState);
+      } else {
+        applyEffect(choice.effect || {});
+        state.scene = choice.next || state.scene;
+      }
+
+      saveGame();
+      render();
+    }
+
+    function applyEffect(effect) {
+      state.hp = clamp(state.hp + (effect.hp || 0), 0, 100);
+      state.level = Math.max(1, state.level + (effect.level || 0));
+      state.luck = Math.max(0, state.luck + (effect.luck || 0));
+      state.grit = Math.max(0, state.grit + (effect.grit || 0));
+
+      if (effect.item && !state.inventory.includes(effect.item)) {
+        state.inventory.push(effect.item);
+      }
+
+      if (effect.log) {
+        addLog(effect.log);
+      }
+    }
+
+    function addLog(entry) {
+      state.log.push(entry);
+      state.log = state.log.slice(-8);
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function saveGame() {
+      localStorage.setItem("comicQuestSave", JSON.stringify(state));
+    }
+
+    function loadGame() {
+      try {
+        const saved = localStorage.getItem("comicQuestSave");
+        return saved ? JSON.parse(saved) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

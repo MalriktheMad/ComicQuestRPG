@@ -1,13 +1,25 @@
 # ComicQuestRPG
 
-A single-file RPG prototype for Comic Quest.
+A small static RPG prototype for Comic Quest.
 
 ## Current Build
 
-The playable demo starts at:
+The comic selector starts at:
 
 ```text
 index.html
+```
+
+Issue #0 is the current playable demo:
+
+```text
+issue-0.html
+```
+
+Issue #1 has a playable concept page:
+
+```text
+issue-1.html
 ```
 
 The extra pocket-check page is:
@@ -24,10 +36,38 @@ lab-zero.html
 
 ## Current Art
 
-The root page uses this image:
+The comic selector uses this shelf image:
 
 ```text
-assets/littlewing-lab.png
+assets/ComicShelf.png
+```
+
+Issue #1 uses these concept images:
+
+```text
+assets/Issue #1/Ark Zero.png
+assets/Issue #1/Arkextspace.png
+assets/Issue #1/Cosmonaut.png
+```
+
+Issue #1 also has cropped playable panel assets in:
+
+```text
+assets/Issue #1/panels/
+```
+
+Issue #0 uses this image:
+
+```text
+assets/Issue #0/littlewing-lab.png
+```
+
+Issue #0 now also has a source comic sheet, a codex tag, and cropped playable panels:
+
+```text
+assets/Issue #0/issue #0.png
+assets/Issue #0/crickettag.png
+assets/Issue #0/panels/
 ```
 
 Current export:
@@ -63,4 +103,4 @@ Avoid spaces in file names. Spaces work sometimes, but they make links easier to
 
 ## Cleanup Notes
 
-The old `characters.html`, `inventory.html`, `quests.html`, and `map.html` redirect pages were removed. The current demo keeps only pages that are part of the active prototype, plus `lab-zero.html` as the win-condition handoff.
+The old `characters.html`, `inventory.html`, `quests.html`, and `map.html` redirect pages were removed. The current build keeps only pages that are part of the active prototype, plus `lab-zero.html` as the win-condition handoff.
