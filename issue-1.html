@@ -232,47 +232,9 @@
       gap: 18px;
     }
 
-    .action-panel,
     .status-panel,
     .log-panel {
       padding: 18px;
-    }
-
-    .action-frame {
-      min-height: 150px;
-      border: 3px solid var(--line);
-      border-radius: 6px;
-      display: grid;
-      place-items: center;
-      padding: 10px;
-      background:
-        linear-gradient(135deg, rgba(248, 213, 107, 0.1), transparent 36%),
-        #050508;
-      box-shadow: 4px 4px 0 #000;
-      overflow: hidden;
-    }
-
-    .action-panel.is-hidden {
-      display: none;
-    }
-
-    .actor-sprite {
-      display: block;
-      width: 100%;
-      max-width: 230px;
-      max-height: 150px;
-      min-height: 0;
-      object-fit: contain;
-      filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, 0.62));
-    }
-
-    .actor-sprite.sprite-wide,
-    .actor-sprite.sprite-sleep {
-      max-width: 260px;
-    }
-
-    .actor-sprite.is-hidden {
-      display: none;
     }
 
     .panel-title {
@@ -379,9 +341,6 @@
         min-height: 280px;
       }
 
-      .action-frame {
-        min-height: 130px;
-      }
     }
   </style>
 </head>
@@ -411,13 +370,6 @@
       </div>
 
       <aside aria-label="Cosmonaut status">
-        <section id="suit-action-panel" class="action-panel status-panel is-hidden">
-          <h2 class="panel-title">Suit Action</h2>
-          <div class="action-frame">
-            <img id="actor-sprite" class="actor-sprite is-hidden" src="assets/Issue%20%231/panels/cosmonaut-idle.png" alt="">
-          </div>
-        </section>
-
         <section class="status-panel">
           <h2 class="panel-title">Suit Readout</h2>
           <div class="stat-row"><span>Oxygen</span><span id="oxygen-value">100</span></div>
@@ -479,44 +431,6 @@
       }
     };
 
-    const sprites = {
-      idle: {
-        src: "assets/Issue%20%231/panels/cosmonaut-idle.png",
-        alt: "A small cosmonaut stands in a cream-colored space suit.",
-        className: "sprite-medium"
-      },
-      walk: {
-        src: "assets/Issue%20%231/panels/cosmonaut-walk.png",
-        alt: "A small cosmonaut walking cycle.",
-        className: "sprite-wide"
-      },
-      ladder: {
-        src: "assets/Issue%20%231/panels/cosmonaut-ladder.png",
-        alt: "A small cosmonaut climbing a ladder.",
-        className: "sprite-wide"
-      },
-      repair: {
-        src: "assets/Issue%20%231/panels/cosmonaut-repair.png",
-        alt: "A small cosmonaut repairing equipment.",
-        className: "sprite-wide"
-      },
-      console: {
-        src: "assets/Issue%20%231/panels/cosmonaut-console.png",
-        alt: "A small cosmonaut operating a console.",
-        className: "sprite-wide"
-      },
-      carry: {
-        src: "assets/Issue%20%231/panels/cosmonaut-carry.png",
-        alt: "A small cosmonaut carrying cargo.",
-        className: "sprite-wide"
-      },
-      sleep: {
-        src: "assets/Issue%20%231/panels/cosmonaut-sleep.png",
-        alt: "A small cosmonaut sleeping in a bunk.",
-        className: "sprite-sleep"
-      }
-    };
-
     const initialState = {
       oxygen: 100,
       nerve: 3,
@@ -543,7 +457,6 @@
       still: {
         tag: "Bad Strategy",
         art: "storage",
-        sprite: "sleep",
         text: "You attempt to become furniture. The suit helpfully labels you TEMPORARY CARGO and begins printing a barcode on your sleeve.",
         note: "The barcode has better posture than you.",
         choices: [
@@ -554,7 +467,6 @@
       suit: {
         tag: "Cosmonaut",
         art: "bridge",
-        sprite: "idle",
         text: "The suit boots in six charmingly incorrect languages and one mood. It can walk, climb, repair, operate consoles, carry heavy objects, and nap under pressure. This makes it either equipment or a tiny union.",
         note: "A sticky note inside the helmet reads: DO NOT ARGUE WITH THE GARDEN.",
         choices: [
@@ -565,7 +477,6 @@
       bridge: {
         tag: "Bridge",
         art: "bridge",
-        sprite: "walk",
         text: "The bridge is empty except for blinking consoles and one captain's chair turned dramatically toward the window. The chair is too small. The ship is embarrassed about this but refuses to discuss it.",
         note: "Console prompt: DESTINATION LOCKED. CAPTAIN MISSING. VIBES UNSTABLE.",
         choices: [
@@ -576,7 +487,6 @@
       garden: {
         tag: "Garden Core",
         art: "garden",
-        sprite: "idle",
         text: "At the center of Ark Zero, a full garden grows under ship lights. The tree in the middle has roots wrapped around the floor panels like it has been holding the ship together out of spite and photosynthesis.",
         note: "The plant beds are labeled FOOD, OXYGEN, and DO NOT TEACH THIS ONE NUMBERS.",
         choices: [
@@ -587,7 +497,6 @@
       aviary: {
         tag: "Aviary Deck",
         art: "aviary",
-        sprite: "ladder",
         text: "Two upper rooms hold tiny perches, old labels, and a silence with feathers in it. LITTLE WING is printed on one door. WING MASTER CRICKET is printed on the other like a rank, a warning, or a very small job title.",
         note: "This is where the Little Wing thread can plug in when you are ready.",
         choices: [
@@ -598,7 +507,6 @@
       cargo: {
         tag: "Cargo Bay",
         art: "cargo",
-        sprite: "carry",
         text: "Cargo Bay is stacked with crates labeled FRAGILE, ESSENTIAL, and ABSOLUTELY NOT A SECOND PROTAGONIST. A repair kit blinks from under a box that is definitely heavier than your confidence.",
         note: "Suit action unlocked: carry object badly, but with heart.",
         choices: [
@@ -609,7 +517,6 @@
       console: {
         tag: "Console",
         art: "bridge",
-        sprite: "console",
         text: "The console recognizes your borrowed helmet, the feather tag, and absolutely none of your authority. It displays one useful option: REACTOR ARGUMENT READY.",
         note: "The ship has not asked for help. It has merely made refusing help impossible.",
         choices: [
@@ -620,7 +527,6 @@
       tree: {
         tag: "Living Map",
         art: "garden",
-        sprite: "idle",
         text: "The garden tree opens a panel in its bark and reveals a route map written in sap, starlight, and one tiny sketch of Lab Zero. The destination is marked HOME? in handwriting that does not trust punctuation.",
         note: "Ark Zero remembers Lab Zero. It may even miss it.",
         choices: [
@@ -631,7 +537,6 @@
       reactor: {
         tag: "Reactor",
         art: "reactor",
-        sprite: "repair",
         text: "The reactor pulses like a mechanical heart trying to remember the song. A maintenance screen blinks: NEEDS REPAIR, CAPTAIN, OR REALLY CONVINCING LIE.",
         note: "You currently have the exact face of someone considering option three.",
         choices: [
@@ -653,8 +558,6 @@
 
     const sceneTag = document.getElementById("scene-tag");
     const sceneArt = document.getElementById("scene-art");
-    const suitActionPanel = document.getElementById("suit-action-panel");
-    const actorSprite = document.getElementById("actor-sprite");
     const artCaption = document.getElementById("art-caption");
     const storyText = document.getElementById("story-text");
     const frameNote = document.getElementById("frame-note");
@@ -687,16 +590,6 @@
       sceneArt.src = art.src;
       sceneArt.alt = art.alt;
       artCaption.textContent = art.caption;
-      if (scene.sprite) {
-        const sprite = sprites[scene.sprite];
-        suitActionPanel.classList.remove("is-hidden");
-        actorSprite.src = sprite.src;
-        actorSprite.alt = sprite.alt;
-        actorSprite.className = `actor-sprite ${sprite.className || ""}`.trim();
-      } else {
-        suitActionPanel.classList.add("is-hidden");
-        actorSprite.className = "actor-sprite is-hidden";
-      }
       storyText.textContent = scene.text;
       frameNote.textContent = scene.note;
       choicesEl.innerHTML = "";
