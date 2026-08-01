@@ -81,40 +81,48 @@
 
     .shelf-scene {
       position: relative;
-      min-height: min(68vw, 660px);
       border: 5px solid var(--line);
       border-radius: 8px;
-      background:
-        linear-gradient(180deg, rgba(5, 5, 8, 0.06), rgba(5, 5, 8, 0.4)),
-        url("assets/ComicShelf.png") center / cover no-repeat,
-        var(--panel);
+      background: var(--panel);
       box-shadow: 10px 10px 0 var(--shadow), 0 0 34px rgba(143, 92, 255, 0.18);
       overflow: hidden;
     }
 
-    .issue-picks {
+    .shelf-art {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .shelf-vignette {
       position: absolute;
-      left: 50%;
-      bottom: 20px;
-      width: min(840px, calc(100% - 32px));
-      transform: translateX(-50%);
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(5, 5, 8, 0), rgba(5, 5, 8, 0.26)),
+        linear-gradient(90deg, rgba(5, 5, 8, 0.22), transparent 18%, transparent 82%, rgba(5, 5, 8, 0.22));
+      pointer-events: none;
+    }
+
+    .issue-picks {
+      margin-top: 18px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
     .issue-card {
-      border: 4px solid var(--line);
+      border: 3px solid var(--line);
       border-radius: 8px;
       background:
         linear-gradient(145deg, rgba(255, 255, 255, 0.12), transparent 42%),
-        rgba(10, 10, 18, 0.88);
+        rgba(10, 10, 18, 0.94);
       box-shadow: 5px 5px 0 #000, 0 0 24px rgba(0, 0, 0, 0.48);
-      backdrop-filter: blur(4px);
     }
 
     .card-body {
-      padding: 18px;
+      padding: 14px;
     }
 
     .issue-label {
@@ -134,7 +142,7 @@
     h2 {
       margin: 0;
       color: var(--text);
-      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-size: clamp(1.12rem, 2.4vw, 1.55rem);
       line-height: 1;
       text-transform: uppercase;
     }
@@ -175,14 +183,10 @@
     @media (max-width: 760px) {
       .issue-picks {
         grid-template-columns: 1fr;
-        position: static;
-        width: auto;
-        transform: none;
-        padding: 18px;
       }
 
-      .shelf-scene {
-        min-height: 560px;
+      .shelf-art {
+        aspect-ratio: 4 / 3;
       }
     }
   </style>
@@ -196,25 +200,28 @@
     </header>
 
     <section class="shelf-scene" aria-label="Comic issue selection shelf">
-      <div class="issue-picks">
-        <article class="issue-card">
-          <div class="card-body">
-            <div class="issue-label">Playable</div>
-            <h2>Issue #0: Lab Zero Door</h2>
-            <p>Littlewing and Wing Master Cricket crack open Lab Zero, uncover a codex tag, and make the prototype regret having doors.</p>
-            <a class="issue-link" href="issue-0.html">Read Issue #0</a>
-          </div>
-        </article>
+      <img class="shelf-art" src="assets/ComicShelf.png" alt="A sci-fi comic shelf displaying framed comic issues.">
+      <div class="shelf-vignette" aria-hidden="true"></div>
+    </section>
 
-        <article class="issue-card">
-          <div class="card-body">
-            <div class="issue-label">Cooking</div>
-            <h2>Issue #1: Ark Zero</h2>
-            <p>The lab door opens into orbit, the ship has a garden for a heart, and the suit manual starts on page three.</p>
-            <a class="issue-link secondary" href="issue-1.html">Read Issue #1</a>
-          </div>
-        </article>
-      </div>
+    <section class="issue-picks" aria-label="Comic issue choices">
+      <article class="issue-card">
+        <div class="card-body">
+          <div class="issue-label">Playable</div>
+          <h2>Issue #0: Lab Zero Door</h2>
+          <p>Littlewing and Wing Master Cricket crack open Lab Zero, uncover a codex tag, and make the prototype regret having doors.</p>
+          <a class="issue-link" href="issue-0.html">Read Issue #0</a>
+        </div>
+      </article>
+
+      <article class="issue-card">
+        <div class="card-body">
+          <div class="issue-label">Cooking</div>
+          <h2>Issue #1: Ark Zero</h2>
+          <p>The lab door opens into orbit, the ship has a garden for a heart, and the suit manual starts on page three.</p>
+          <a class="issue-link secondary" href="issue-1.html">Read Issue #1</a>
+        </div>
+      </article>
     </section>
   </main>
 </body>

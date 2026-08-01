@@ -166,34 +166,6 @@
       object-fit: cover;
     }
 
-    .actor-sprite {
-      position: absolute;
-      right: 18px;
-      bottom: 52px;
-      width: min(150px, 22%);
-      max-height: calc(100% - 88px);
-      min-height: 0;
-      object-fit: contain;
-      filter: drop-shadow(5px 8px 0 rgba(0, 0, 0, 0.72));
-    }
-
-    .actor-sprite.sprite-wide {
-      width: min(260px, 34%);
-    }
-
-    .actor-sprite.sprite-medium {
-      width: min(190px, 26%);
-    }
-
-    .actor-sprite.sprite-sleep {
-      width: min(240px, 34%);
-      bottom: 40px;
-    }
-
-    .actor-sprite.is-hidden {
-      display: none;
-    }
-
     .art-caption {
       position: absolute;
       left: 14px;
@@ -260,9 +232,47 @@
       gap: 18px;
     }
 
+    .action-panel,
     .status-panel,
     .log-panel {
       padding: 18px;
+    }
+
+    .action-frame {
+      min-height: 150px;
+      border: 3px solid var(--line);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      background:
+        linear-gradient(135deg, rgba(248, 213, 107, 0.1), transparent 36%),
+        #050508;
+      box-shadow: 4px 4px 0 #000;
+      overflow: hidden;
+    }
+
+    .action-panel.is-hidden {
+      display: none;
+    }
+
+    .actor-sprite {
+      display: block;
+      width: 100%;
+      max-width: 230px;
+      max-height: 150px;
+      min-height: 0;
+      object-fit: contain;
+      filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, 0.62));
+    }
+
+    .actor-sprite.sprite-wide,
+    .actor-sprite.sprite-sleep {
+      max-width: 260px;
+    }
+
+    .actor-sprite.is-hidden {
+      display: none;
     }
 
     .panel-title {
@@ -369,20 +379,8 @@
         min-height: 280px;
       }
 
-      .actor-sprite {
-        right: 12px;
-        bottom: 46px;
-        width: min(120px, 26%);
-        max-height: calc(100% - 76px);
-      }
-
-      .actor-sprite.sprite-wide,
-      .actor-sprite.sprite-sleep {
-        width: min(190px, 42%);
-      }
-
-      .actor-sprite.sprite-medium {
-        width: min(150px, 34%);
+      .action-frame {
+        min-height: 130px;
       }
     }
   </style>
@@ -403,7 +401,6 @@
         <div id="scene-tag" class="scene-tag">Issue #1</div>
         <div class="art-frame">
           <img id="scene-art" src="assets/Issue%20%231/panels/ark-zero-exterior.png" alt="Ark Zero travels through deep space.">
-          <img id="actor-sprite" class="actor-sprite is-hidden" src="assets/Issue%20%231/panels/cosmonaut-idle.png" alt="">
           <span id="art-caption" class="art-caption">Ark Zero, exterior pass</span>
         </div>
         <div class="story-frame">
@@ -414,6 +411,13 @@
       </div>
 
       <aside aria-label="Cosmonaut status">
+        <section id="suit-action-panel" class="action-panel status-panel is-hidden">
+          <h2 class="panel-title">Suit Action</h2>
+          <div class="action-frame">
+            <img id="actor-sprite" class="actor-sprite is-hidden" src="assets/Issue%20%231/panels/cosmonaut-idle.png" alt="">
+          </div>
+        </section>
+
         <section class="status-panel">
           <h2 class="panel-title">Suit Readout</h2>
           <div class="stat-row"><span>Oxygen</span><span id="oxygen-value">100</span></div>
@@ -649,6 +653,7 @@
 
     const sceneTag = document.getElementById("scene-tag");
     const sceneArt = document.getElementById("scene-art");
+    const suitActionPanel = document.getElementById("suit-action-panel");
     const actorSprite = document.getElementById("actor-sprite");
     const artCaption = document.getElementById("art-caption");
     const storyText = document.getElementById("story-text");
@@ -684,10 +689,12 @@
       artCaption.textContent = art.caption;
       if (scene.sprite) {
         const sprite = sprites[scene.sprite];
+        suitActionPanel.classList.remove("is-hidden");
         actorSprite.src = sprite.src;
         actorSprite.alt = sprite.alt;
         actorSprite.className = `actor-sprite ${sprite.className || ""}`.trim();
       } else {
+        suitActionPanel.classList.add("is-hidden");
         actorSprite.className = "actor-sprite is-hidden";
       }
       storyText.textContent = scene.text;
