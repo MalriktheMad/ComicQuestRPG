@@ -3,226 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Comic Quest Menu</title>
-  <style>
-    :root {
-      --void: #050508;
-      --panel: #12121c;
-      --text: #f7f4ff;
-      --muted: #c9c3dd;
-      --line: #f2edff;
-      --candle: #f8d56b;
-      --violet: #8f5cff;
-      --purple: #4b1d86;
-      --blue: #1b6fd6;
-      --green: #5ee08a;
-      --shadow: rgba(0, 0, 0, 0.62);
-      --glow: rgba(143, 92, 255, 0.34);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Trebuchet MS", Arial, sans-serif;
-      background:
-        radial-gradient(circle at 14% 18%, rgba(94, 224, 138, 0.18), transparent 24%),
-        radial-gradient(circle at 82% 12%, rgba(143, 92, 255, 0.28), transparent 26%),
-        radial-gradient(circle at 50% 95%, rgba(248, 213, 107, 0.12), transparent 28%),
-        linear-gradient(135deg, #020204 0%, #0b0714 40%, #08101e 78%, #000 100%);
-      color: var(--text);
-    }
-
-    .page {
-      width: min(1120px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 28px 0;
-    }
-
-    header {
-      margin-bottom: 22px;
-    }
-
-    .tag {
-      display: inline-block;
-      margin-bottom: 16px;
-      padding: 8px 12px;
-      border: 3px solid var(--line);
-      border-radius: 6px;
-      background: linear-gradient(135deg, var(--purple), #181832);
-      box-shadow: 4px 4px 0 #000, 0 0 20px rgba(143, 92, 255, 0.28);
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--text);
-      font-size: clamp(2.5rem, 8vw, 6rem);
-      line-height: 0.9;
-      text-transform: uppercase;
-      text-shadow:
-        0 0 18px rgba(143, 92, 255, 0.72),
-        4px 4px 0 #251044,
-        7px 7px 0 #000;
-    }
-
-    .intro {
-      max-width: 720px;
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
-      font-weight: 800;
-      line-height: 1.4;
-    }
-
-    .shelf-scene {
-      position: relative;
-      border: 5px solid var(--line);
-      border-radius: 8px;
-      background: var(--panel);
-      box-shadow: 10px 10px 0 var(--shadow), 0 0 34px rgba(143, 92, 255, 0.18);
-      overflow: hidden;
-    }
-
-    .shelf-art {
-      display: block;
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .shelf-vignette {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(5, 5, 8, 0), rgba(5, 5, 8, 0.26)),
-        linear-gradient(90deg, rgba(5, 5, 8, 0.22), transparent 18%, transparent 82%, rgba(5, 5, 8, 0.22));
-      pointer-events: none;
-    }
-
-    .issue-picks {
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .issue-card {
-      border: 3px solid var(--line);
-      border-radius: 8px;
-      background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.12), transparent 42%),
-        rgba(10, 10, 18, 0.94);
-      box-shadow: 5px 5px 0 #000, 0 0 24px rgba(0, 0, 0, 0.48);
-    }
-
-    .card-body {
-      padding: 14px;
-    }
-
-    .issue-label {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 6px 10px;
-      border: 3px solid var(--line);
-      border-radius: 6px;
-      background: #101625;
-      box-shadow: 3px 3px 0 #000;
-      color: var(--green);
-      font-size: 0.84rem;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      margin: 0;
-      color: var(--text);
-      font-size: clamp(1.12rem, 2.4vw, 1.55rem);
-      line-height: 1;
-      text-transform: uppercase;
-    }
-
-    .card-body p {
-      margin: 12px 0 18px;
-      color: var(--muted);
-      font-weight: 800;
-      line-height: 1.4;
-    }
-
-    .issue-link {
-      display: block;
-      border: 3px solid var(--line);
-      border-radius: 6px;
-      padding: 14px 16px;
-      background: linear-gradient(135deg, var(--purple), var(--blue));
-      box-shadow: 4px 4px 0 #000, 0 0 18px rgba(143, 92, 255, 0.22);
-      color: var(--text);
-      font-weight: 900;
-      text-align: center;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
-    }
-
-    .issue-link.secondary {
-      background: linear-gradient(135deg, #101625, #30305b);
-    }
-
-    .issue-link:hover,
-    .issue-link:focus-visible {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 #000, 0 0 24px var(--glow);
-      outline: none;
-    }
-
-    @media (max-width: 760px) {
-      .issue-picks {
-        grid-template-columns: 1fr;
-      }
-
-      .shelf-art {
-        aspect-ratio: 4 / 3;
-      }
-    }
-  </style>
+  <meta name="description" content="A portfolio gallery for artists.">
+  <title>Studio Gallery</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery-works.js" defer></script>
+  <script src="gallery.js" defer></script>
 </head>
 <body>
-  <main class="page">
-    <header>
-      <div class="tag">Comic Selector</div>
-      <h1>Comic Quest</h1>
-      <p class="intro">Choose an issue from the shelf. The pages are pretending to be organized, which is very brave of them.</p>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="index.html">
+        <span class="studio-mark" aria-hidden="true"></span>
+        <span id="gallery-name">Studio Gallery</span>
+      </a>
+      <span id="gallery-credit" hidden></span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="intro">
+      <h1>Selected work</h1>
     </header>
 
-    <section class="shelf-scene" aria-label="Comic issue selection shelf">
-      <img class="shelf-art" src="assets/ComicShelf.png" alt="A sci-fi comic shelf displaying framed comic issues.">
-      <div class="shelf-vignette" aria-hidden="true"></div>
-    </section>
+    <div id="gallery-toolbar" class="gallery-toolbar" hidden>
+      <div id="filters" class="filters" role="group" aria-label="Filter work"></div>
+      <p id="work-count" class="work-count" role="status"></p>
+    </div>
 
-    <section class="issue-picks" aria-label="Comic issue choices">
-      <article class="issue-card">
-        <div class="card-body">
-          <div class="issue-label">Playable</div>
-          <h2>Issue #0: Lab Zero Door</h2>
-          <p>Littlewing and Wing Master Cricket crack open Lab Zero, uncover a candlewick tag, and make the prototype regret having doors.</p>
-          <a class="issue-link" href="issue-0.html">Read Issue #0</a>
-        </div>
-      </article>
-
-      <article class="issue-card">
-        <div class="card-body">
-          <div class="issue-label">Cooking</div>
-          <h2>Issue #1: The Echo</h2>
-          <p>The lab door opens into orbit, the ship has a garden for a heart, and the suit manual starts on page three.</p>
-          <a class="issue-link secondary" href="issue-1.html">Read Issue #1</a>
-        </div>
-      </article>
-    </section>
+    <p id="empty-state" class="empty-state" hidden>No work published yet.</p>
+    <ul id="work-grid" class="work-grid" aria-label="Selected work" hidden></ul>
+    <noscript>
+      <p>The gallery requires JavaScript.</p>
+    </noscript>
   </main>
+
+  <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-header">
+      <p id="viewer-category" class="category"></p>
+      <button id="viewer-close" class="icon-button" type="button" aria-label="Close viewer" title="Close viewer" autofocus>
+        <span class="close-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <figure class="viewer-art">
+      <img id="viewer-image" alt="">
+    </figure>
+    <div id="viewer-controls" class="viewer-controls">
+      <button id="viewer-prev" type="button">Previous</button>
+      <p id="viewer-position" role="status"></p>
+      <button id="viewer-next" type="button">Next</button>
+    </div>
+    <div class="viewer-details">
+      <div>
+        <h2 id="viewer-title"></h2>
+        <p id="viewer-description"></p>
+      </div>
+      <a id="viewer-link" class="project-link" hidden></a>
+    </div>
+  </dialog>
 </body>
 </html>
